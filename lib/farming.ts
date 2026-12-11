@@ -33,3 +33,38 @@ export function taskForWeek(crop: Crop, week: number): string {
   const stage = WEEK_STAGES[week];
   return stage ? crop.tasks[stage] : "";
 }
+
+export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] as const;
+
+function monthIndex(name: string): number {
+  const key = name.trim().slice(0, 3).toLowerCase();
+  return key.length === 3 ? MONTHS.findIndex((month) => month.slice(0, 3).toLowerCase() === key) : -1;
+}
+
+/**
+ * The months (0 = January) inside a growing window, read from the crop's own "May — August" or "All year" text,
+ * so the data stays in one place. A window may run past December ("November — February"). Unknown text gives [].
+ */
+export function windowMonths(window: string): number[] {
+  if (/^all year$/i.test(window.trim())) return MONTHS.map((_, index) => index);
+  const [from, to = from] = window.split(/\s*[—–-]\s*/).map(monthIndex);
+  if (from < 0 || to < 0) return [];
+  const months = [from];
+  for (let month = from; month !== to; ) months.push((month = (month + 1) % 12));
+  return months;
+}
+
+/** The crops whose growing window includes the month (0 = January), in list order. */
+export function cropsInSeason(list: readonly Crop[], month: number): Crop[] {
+  return list.filter((crop) => windowMonths(crop.window).includes(month));
+}
+
+/** The next month after this one in which at least one crop's window opens, or undefined if none ever does. */
+export function nextSeason(list: readonly Crop[], month: number): { month: number; crops: Crop[] } | undefined {
+  for (let step = 1; step < 12; step += 1) {
+    const next = (month + step) % 12;
+    const open = cropsInSeason(list, next);
+    if (open.length > 0) return { month: next, crops: open };
+  }
+  return undefined;
+}

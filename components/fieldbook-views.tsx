@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { ArticleHeader, EntryList, Pager, Prose, Reader, ReaderFoot, ReaderHead, ReaderTop, neighbours, plural } from "@/components/reader-shell";
+import { ArticleHeader, EntryList, Pager, Prose, Reader, ReaderFoot, ReaderTop, neighbours, plural } from "@/components/reader-shell";
+import { SeasonHero } from "@/components/season";
 import { WEEK_STAGES, type Crop } from "@/lib/farming";
 
 const SOURCE = "https://github.com/bookchaowalit-website/sustainability-smart-farming-web";
@@ -18,21 +19,28 @@ function Frame({ children }: { children: ReactNode }) {
 export function HomeView({ crops }: { crops: Crop[] }) {
   return (
     <Frame>
-      <ReaderHead
-        eyebrow="Smallholder fieldbook"
-        title="Work with the season."
-        lede="A quiet fieldbook: pick one crop, read its growing window, water and soil, then follow a six-week visit plan one useful step at a time."
+      <SeasonHero
+        crops={crops}
+        head={{
+          eyebrow: "Smallholder fieldbook",
+          title: "Work with the season.",
+          lede: "A quiet fieldbook: pick one crop, read its growing window, water and soil, then follow a six-week visit plan one useful step at a time.",
+        }}
       />
       <p className="rs-count" role="status">{plural(crops.length, "crop")}</p>
-      <EntryList
-        entries={crops.map((crop) => ({
-          href: `/crops/${crop.id}`,
-          title: crop.name,
-          summary: crop.note,
-          meta: [crop.window, `Water: ${crop.water.toLowerCase()}`],
-          tags: [crop.bed],
-        }))}
-      />
+      {/* Cards: each whole card links to the crop's six-week plan (the shell's title-link overlay). */}
+      <div className="fb-crops">
+        <EntryList
+          layout="cards"
+          entries={crops.map((crop) => ({
+            href: `/crops/${crop.id}`,
+            title: crop.name,
+            summary: crop.note,
+            meta: [crop.window, `Water: ${crop.water.toLowerCase()}`],
+            tags: [crop.bed],
+          }))}
+        />
+      </div>
     </Frame>
   );
 }
