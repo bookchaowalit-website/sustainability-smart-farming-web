@@ -34,5 +34,7 @@ scan on every push and PR to `main`.
 
 - `lib/farming.ts`: the sample crops plus `WEEK_STAGES`, `findCrop`, `taskForWeek` and `nextWeek` (used by the page).
 - `app/page.tsx`: the fieldbook page (client component).
+- `components/season.tsx`: the home hero (client): plan button and the "This month" calendar, from
+  `windowMonths`, `cropsInSeason` and `nextSeason` in `lib/farming.ts`.
 - `lib/sentry.ts` + `instrumentation*.ts`: error reporting to Sentry, errors only, personal data stripped; off when
   `NEXT_PUBLIC_SENTRY_DSN` is unset.

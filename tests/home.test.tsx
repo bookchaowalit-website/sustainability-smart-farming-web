@@ -23,6 +23,14 @@ describe("home", () => {
     expect(html).toContain('href="https://bookchaowalit.com/"');
     expect(html).not.toMatch(/08\.25|Tap the row/);
   });
+
+  it("shows the crops as linked cards and a primary button to a visit plan beside the season calendar", () => {
+    const html = renderToStaticMarkup(<Home />);
+    expect(html).toContain('data-layout="cards"');
+    for (const id of ["okra", "basil", "morning-glory"]) expect(html).toContain(`class="rs-entry-link" href="/crops/${id}"`);
+    expect(html).toMatch(/<a class="rs-button fb-cta" href="\/crops\/okra">See the Okra visit plan/);
+    expect(html).toContain('aria-labelledby="fb-season-title"');
+  });
 });
 
 describe("crop page", () => {

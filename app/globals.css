@@ -5,4 +5,51 @@ html, body { margin: 0; background: var(--rs-bg); }
 
 /* The six-week plan: one stage per line, the stage name in bold. */
 .fb-plan li { margin: 10px 0; }
-.rs-head + .rs-count { margin-top: 24px; }
+
+/*
+ * Field colours (site-only, on top of the Reader shell): a leaf green for the plan button, the season calendar and
+ * the card hover. Checked with the WCAG formula, light / dark: --fb-leaf on --rs-bg 6.3 / 12.0, on --rs-surface
+ * 5.8 / 9.7, on --fb-soft 5.7 / 10.0; white on --fb-button 6.3 (hover 8.1); --rs-muted on --fb-soft 4.5 / 6.8.
+ */
+:root { --fb-leaf: #3b6b22; --fb-soft: #eef4e6; --fb-edge: #b9cfa3; --fb-off: #dde3d5; --fb-button: #3b6b22; --fb-button-hover: #2f5a19; }
+@media (prefers-color-scheme: dark) {
+  :root { --fb-leaf: #9fd277; --fb-soft: #131c0d; --fb-edge: #3d5a2a; --fb-off: #2a3324; }
+}
+
+/* Home hero: the head and its plan button on the left, the season calendar on the right from 1024px. */
+.fb-hero { display: grid; gap: 32px; }
+@media (min-width: 1024px) { .fb-hero { grid-template-columns: minmax(0, 1fr) minmax(340px, 420px); align-items: center; gap: 56px; } }
+.fb-cta { background: var(--fb-button); }
+.fb-cta:hover { background: var(--fb-button-hover); }
+.fb-season { padding: 20px; border: 1px solid var(--fb-edge); border-radius: 18px; background: var(--fb-soft); }
+.fb-season h2 { margin: 0; color: var(--fb-leaf); font-size: 15px; font-weight: 600; }
+.fb-season-now { margin: 6px 0 16px; font-size: 17px; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
+.fb-cal-months, .fb-cal-bar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.fb-cal-months { color: var(--rs-muted); font-size: 12px; text-align: center; }
+.fb-cal-months [data-current] { color: var(--rs-fg); font-weight: 700; }
+.fb-cal { display: grid; gap: 12px; margin: 6px 0 0; padding: 0; list-style: none; }
+.fb-cal-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: 0 0 4px; font-size: 15px; }
+.fb-cal-name { font-weight: 600; }
+.fb-cal-window { color: var(--rs-muted); font-size: 13px; }
+.fb-cal-badge { color: var(--fb-leaf); font-size: 13px; font-weight: 600; }
+.fb-cal-bar span { height: 10px; border-radius: 3px; background: var(--fb-off); }
+.fb-cal-bar [data-open] { background: var(--fb-leaf); }
+.fb-cal-bar [data-current] { outline: 2px solid var(--rs-fg); outline-offset: 1px; }
+
+/* Crop cards: the whole card is the link (shell overlay); a leaf edge on hover or focus and a visible cue to the plan. */
+.fb-hero + .rs-count { margin-top: 40px; }
+.rs-count + .fb-crops { margin-top: 16px; }
+/* Three short cards fit one row from tablet width, so none sits alone on a second row. */
+.fb-crops .rs-list[data-layout="cards"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.fb-crops .rs-entry { grid-template-rows: repeat(4, auto) 1fr; transition: border-color .15s, box-shadow .15s; }
+.fb-crops .rs-entry::after { content: "Six-week plan →"; content: "Six-week plan →" / ""; order: 5; align-self: end; margin-top: 8px; color: var(--fb-leaf); font-size: 15px; font-weight: 600; }
+.fb-crops .rs-entry:hover, .fb-crops .rs-entry:focus-within { border-color: var(--fb-leaf); box-shadow: 0 0 0 1px var(--fb-leaf); }
+.fb-crops .rs-entry:hover .rs-entry-link { color: var(--fb-leaf); }
+
+@media (forced-colors: active) {
+  .fb-season { border-color: CanvasText; }
+  .fb-cal-bar span { forced-color-adjust: none; background: Canvas; border: 1px solid CanvasText; }
+  .fb-cal-bar [data-open] { background: CanvasText; }
+  .fb-cal-bar [data-current] { outline-color: Highlight; }
+  .fb-crops .rs-entry:hover, .fb-crops .rs-entry:focus-within { border-color: Highlight; }
+}
