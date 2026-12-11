@@ -68,3 +68,14 @@ export function nextSeason(list: readonly Crop[], month: number): { month: numbe
   }
   return undefined;
 }
+
+/** The three broad seasons the month chart is banded by: cool (November to February), hot (March to May), rainy (June to October). */
+export type Season = "cool" | "hot" | "rainy";
+export const SEASONS: { id: Season; label: string }[] = [{ id: "cool", label: "Cool" }, { id: "hot", label: "Hot" }, { id: "rainy", label: "Rainy" }];
+
+/** The season band for a month (0 = January). */
+export function seasonOf(month: number): Season {
+  if (month >= 2 && month <= 4) return "hot";
+  if (month >= 5 && month <= 9) return "rainy";
+  return "cool";
+}

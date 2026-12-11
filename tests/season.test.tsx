@@ -46,6 +46,13 @@ describe("SeasonHeroView", () => {
     expect(html).not.toContain("In season<");
   });
 
+  it("bands the month letters by season and names the bands in a key", () => {
+    const html = renderToStaticMarkup(<SeasonHeroView crops={crops} month={11} head={head} />);
+    expect(html.match(/data-season="rainy"/g)).toHaveLength(5 * (1 + crops.length) + 1);
+    expect(html).toContain('aria-label="Season bands"');
+    for (const label of ["Cool", "Hot", "Rainy"]) expect(html).toContain(`>${label}</li>`);
+  });
+
   it("with no crops renders no button", () => {
     expect(renderToStaticMarkup(<SeasonHeroView crops={[]} month={0} head={head} />)).not.toContain("rs-button");
   });

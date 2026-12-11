@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("next/font/google", () => ({ Geist: () => ({ variable: "geist" }) }));
+vi.mock("next/font/google", () => ({ Alegreya: () => ({ variable: "fb-serif" }), Alegreya_Sans: () => ({ variable: "fb-sans" }) }));
 vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("NOT_FOUND"); } }));
 
 import Home from "@/app/page";
@@ -59,7 +59,7 @@ describe("crop page", () => {
 
 describe("site", () => {
   it("layout, sitemap and robots use farming.bookchaowalit.com", () => {
-    expect(renderToStaticMarkup(RootLayout({ children: <p>x</p> }))).toContain('class="geist"');
+    expect(renderToStaticMarkup(RootLayout({ children: <p>x</p> }))).toContain('class="fb-serif fb-sans"');
     expect(String(metadata.metadataBase)).toBe("https://farming.bookchaowalit.com/");
     expect(sitemap().map((entry) => entry.url)).toContain("https://farming.bookchaowalit.com/crops/okra");
     expect(robots().sitemap).toBe("https://farming.bookchaowalit.com/sitemap.xml");
