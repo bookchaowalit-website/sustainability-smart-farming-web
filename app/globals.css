@@ -114,5 +114,7 @@ html, body { margin: 0; background: var(--rs-bg); }
   .fb-crops .rs-entry:hover, .fb-crops .rs-entry:focus-within { border-color: Highlight; }
   .rs-top { border-bottom: 1px solid CanvasText; }
   .rs-top::after { display: none; }
-  .fb-cal-months span, .fb-cal-seasons li::before { forced-color-adjust: none; background: Canvas; color: CanvasText; }
+  /* The bands are dropped here, so the key keeps its text (season and months) and loses its swatches. */
+  .fb-cal-months span, .fb-cal-months [data-season] { forced-color-adjust: none; background: Canvas; color: CanvasText; }
+  .fb-cal-seasons li::before { display: none; }
 }

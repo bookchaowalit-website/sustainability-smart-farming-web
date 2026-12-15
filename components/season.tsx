@@ -77,9 +77,9 @@ export function SeasonHeroView({ crops, month, head }: { crops: Crop[]; month: n
             );
           })}
         </ul>
-        {/* The month letters above sit on the season bands; this key names them. */}
+        {/* The month letters above sit on the season bands; this key names them and their months, so colour is not the only cue. */}
         <ul className="fb-cal-seasons" aria-label="Season bands">
-          {SEASONS.map((season) => <li key={season.id} data-season={season.id}>{season.label}</li>)}
+          {SEASONS.map((season) => <li key={season.id} data-season={season.id}>{`${season.label}: ${season.months}`}</li>)}
         </ul>
       </section>
     </div>
