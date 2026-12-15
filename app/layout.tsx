@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Alegreya, Alegreya_Sans } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import { socialCard } from "../lib/social-card";
 
-// The font variable sits on <html>: the Reader shell tokens live on :root and read it from there.
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+// Field journal type: Alegreya (a humanist serif) for headings, Alegreya Sans for reading. The variables sit on
+// <html>: the Reader shell tokens live on :root and read them from there (see globals.css).
+const serif = Alegreya({ variable: "--font-fb-serif", subsets: ["latin"], weight: ["500", "700", "800"] });
+const sans = Alegreya_Sans({ variable: "--font-fb-sans", subsets: ["latin"], weight: ["400", "500", "700"] });
 
 const SOCIAL_CARD = socialCard(String(SITE_URL));
 
@@ -21,5 +23,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={geistSans.variable}><body>{children}</body></html>;
+  return <html lang="en" className={`${serif.variable} ${sans.variable}`}><body>{children}</body></html>;
 }

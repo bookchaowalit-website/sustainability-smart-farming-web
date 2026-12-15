@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { ReaderHead } from "@/components/reader-shell";
-import { MONTHS, cropsInSeason, nextSeason, windowMonths, type Crop } from "@/lib/farming";
+import { MONTHS, SEASONS, cropsInSeason, nextSeason, seasonOf, windowMonths, type Crop } from "@/lib/farming";
 
 const noSubscription = () => () => {};
 
@@ -55,7 +55,7 @@ export function SeasonHeroView({ crops, month, head }: { crops: Crop[]; month: n
         <h2 id="fb-season-title">{month === null ? "Planting windows" : `This month: ${MONTHS[month]}`}</h2>
         <p className="fb-season-now">{seasonMessage(crops, month)}</p>
         <div className="fb-cal-months" aria-hidden="true">
-          {MONTHS.map((name, index) => <span key={name} data-current={index === month || undefined}>{name[0]}</span>)}
+          {MONTHS.map((name, index) => <span key={name} data-season={seasonOf(index)} data-current={index === month || undefined}>{name[0]}</span>)}
         </div>
         <ul className="fb-cal" role="list">
           {crops.map((crop) => {
@@ -70,12 +70,16 @@ export function SeasonHeroView({ crops, month, head }: { crops: Crop[]; month: n
                 </p>
                 <div className="fb-cal-bar" aria-hidden="true">
                   {MONTHS.map((name, index) => (
-                    <span key={name} data-open={open.includes(index) || undefined} data-current={index === month || undefined} />
+                    <span key={name} data-season={seasonOf(index)} data-open={open.includes(index) || undefined} data-current={index === month || undefined} />
                   ))}
                 </div>
               </li>
             );
           })}
+        </ul>
+        {/* The month letters above sit on the season bands; this key names them and their months, so colour is not the only cue. */}
+        <ul className="fb-cal-seasons" aria-label="Season bands">
+          {SEASONS.map((season) => <li key={season.id} data-season={season.id}>{`${season.label}: ${season.months}`}</li>)}
         </ul>
       </section>
     </div>

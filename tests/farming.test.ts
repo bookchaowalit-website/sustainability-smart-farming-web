@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { WEEK_STAGES, crops, cropsInSeason, findCrop, nextSeason, taskForWeek, windowMonths } from "@/lib/farming";
+import { WEEK_STAGES, crops, cropsInSeason, findCrop, nextSeason, seasonOf, taskForWeek, windowMonths } from "@/lib/farming";
 
 describe("fieldbook data", () => {
   it("has three crops with unique ids", () => {
@@ -47,5 +47,13 @@ describe("growing windows by month", () => {
     expect(cropsInSeason(summer, 11)).toEqual([]);
     expect(nextSeason(summer, 11)).toEqual({ month: 4, crops: [findCrop("okra")] });
     expect(nextSeason([], 3)).toBeUndefined();
+  });
+});
+
+describe("season bands", () => {
+  it("bands November to February cool, March to May hot and June to October rainy", () => {
+    expect(Array.from({ length: 12 }, (_, month) => seasonOf(month))).toEqual([
+      "cool", "cool", "hot", "hot", "hot", "rainy", "rainy", "rainy", "rainy", "rainy", "cool", "cool",
+    ]);
   });
 });
