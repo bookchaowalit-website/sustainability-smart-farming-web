@@ -6,7 +6,7 @@
 hand-kept notebook, and a month chart banded by season.
 
 - **Fonts:** Alegreya (humanist serif, 500/700/800) for headings, the brand and crop names; Alegreya Sans
-  (400/500/700) for reading text. Both via `next/font/google` in `app/layout.tsx`. The site is English only.
+  (400/500/700) for reading text. Both via `app/fonts.ts`, files in `public/fonts`. The site is English only.
 - **Palette** (tokens in `app/globals.css`, re-pointing the Reader shell's `--rs-*`; WCAG ratios light / dark):
   page `#f2f4ee` / `#141a10`, page surface `#ffffff` / `#1e261a`, ink `#1f2a1a` / `#eef2e6` (13.5 / 15.6),
   muted `#56604c` / `#b2bba5` (6.0 / 8.9 on the page), soil `#7a4a24` / `#e0a877` for links, eyebrows and the
