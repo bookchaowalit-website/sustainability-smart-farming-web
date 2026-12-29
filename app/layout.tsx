@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
-import { Alegreya, Alegreya_Sans } from "next/font/google";
+import { serif, sans, preloadFonts } from "./fonts";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import { socialCard } from "../lib/social-card";
-
-// Field journal type: Alegreya (a humanist serif) for headings, Alegreya Sans for reading. The variables sit on
-// <html>: the Reader shell tokens live on :root and read them from there (see globals.css).
-const serif = Alegreya({ variable: "--font-fb-serif", subsets: ["latin"], weight: ["500", "700", "800"] });
-const sans = Alegreya_Sans({ variable: "--font-fb-sans", subsets: ["latin"], weight: ["400", "500", "700"] });
 
 const SOCIAL_CARD = socialCard(String(SITE_URL));
 
@@ -23,5 +18,6 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  preloadFonts(serif, sans);
   return <html lang="en" className={`${serif.variable} ${sans.variable}`}><body>{children}</body></html>;
 }
