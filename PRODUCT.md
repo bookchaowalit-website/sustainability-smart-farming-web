@@ -15,14 +15,14 @@ A small grower, or a portfolio visitor, who wants one crop's window and one next
 ## What works today
 
 1. Choose one of three crops; the reading shows its bed, growing window, water and soil notes and a field note.
-2. A six-week visit plan (Prepare to Close): select a week or "Mark the next visit" to read that week's task. Each
-   crop has four sample task notes; the Harvest and Close weeks say there is no task note yet.
-3. Front-end and server errors go to Sentry (errors only, personal data stripped) when `NEXT_PUBLIC_SENTRY_DSN` is set.
+2. Each crop page lists a six-week visit plan (Prepare to Close) with one sample task for every week.
+3. The home page shows a season calendar of the three crops. In the browser it marks the visitor's current month,
+   names the crops in season and links to a visit plan.
+4. Front-end and server errors go to Sentry (errors only, personal data stripped) when `NEXT_PUBLIC_SENTRY_DSN` is set.
 
 ## What does not work (and must not be claimed)
 
-- No weather feed, soil sensor, marketplace, crop calendar per region or agronomic advice. "Warm / after rain" and
-  "08.25 / 2026" are fixed copy.
+- No weather feed, soil sensor, marketplace, crop calendar per region or agronomic advice.
 - No account, storage or sync; nothing survives a reload. No API route. No product analytics.
 
 ## Live URL and deploy state
