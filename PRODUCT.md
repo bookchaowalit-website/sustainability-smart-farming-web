@@ -18,7 +18,7 @@ A small grower, or a portfolio visitor, who wants one crop's window and one next
 2. Each crop page lists a six-week visit plan (Prepare to Close) with one sample task for every week.
 3. The home page shows a season calendar of the three crops. In the browser it marks the visitor's current month,
    names the crops in season and links to a visit plan.
-4. Front-end and server errors go to Sentry (errors only, personal data stripped) when `NEXT_PUBLIC_SENTRY_DSN` is set.
+4. Front-end and server errors go to Sentry (no tracing; user and request fields are removed, free text is not searched) when `NEXT_PUBLIC_SENTRY_DSN` is set.
 
 ## What does not work (and must not be claimed)
 
